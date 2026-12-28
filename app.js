@@ -11,21 +11,64 @@ const enterSite = document.getElementById("enterSite");
 const skipIntro = document.getElementById("skipIntro");
 
 let introClosed = false;
+let savedScrollPosition = 0;
+
+function lockPage() {
+  savedScrollPosition = window.scrollY || window.pageYOffset || 0;
+
+  document.documentElement.style.overflow = "hidden";
+  document.documentElement.style.height = "100%";
+
+  document.body.classList.add("intro-playing");
+
+  document.body.style.position = "fixed";
+  document.body.style.top = `-${savedScrollPosition}px`;
+  document.body.style.left = "0";
+  document.body.style.right = "0";
+  document.body.style.width = "100%";
+  document.body.style.overflow = "hidden";
+}
+
+function unlockPage() {
+  document.body.classList.remove("intro-playing");
+
+  document.body.style.position = "";
+  document.body.style.top = "";
+  document.body.style.left = "";
+  document.body.style.right = "";
+  document.body.style.width = "";
+  document.body.style.overflow = "";
+
+  document.documentElement.style.overflow = "";
+  document.documentElement.style.height = "";
+
+  window.scrollTo(0, savedScrollPosition);
+}
 
 function closeIntro() {
   if (!intro || introClosed) return;
 
   introClosed = true;
+
   intro.classList.add("is-hidden");
-  document.body.classList.remove("intro-playing");
 
   if (introVideo) {
     introVideo.pause();
   }
+
+  unlockPage();
 }
 
 if (intro) {
-  document.body.classList.add("intro-playing");
+  lockPage();
+
+  intro.addEventListener("wheel", event => {
+    event.preventDefault();
+  }, { passive: false });
+
+  intro.addEventListener("touchmove", event => {
+    event.preventDefault();
+  }, { passive: false });
 }
 
 enterSite?.addEventListener("click", closeIntro);
@@ -72,6 +115,7 @@ const nav = document.querySelector(".main-nav");
 if (menuToggle && nav) {
   menuToggle.addEventListener("click", () => {
     const isOpen = nav.classList.toggle("open");
+
     menuToggle.setAttribute("aria-expanded", String(isOpen));
   });
 
