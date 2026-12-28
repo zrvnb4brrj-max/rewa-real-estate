@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,148 +7,464 @@
   <meta name="theme-color" content="#10110f">
   <meta name="description" content="رِواء للتطوير العقاري — وجهات سكنية واستثمارية تصنع قيمة تدوم.">
   <title>رِواء | REWA — معمار يصنع المستقبل</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="intro" id="intro" aria-label="مقدمة سينمائية">
-    <video class="intro-video" id="introVideo" autoplay muted playsinline preload="auto">
+
+  <!-- CINEMATIC INTRO -->
+  <div class="intro" id="intro">
+
+    <video
+      class="intro-video"
+      id="introVideo"
+      autoplay
+      muted
+      playsinline
+      preload="auto"
+    >
       <source src="assets/rewa-construction.mp4" type="video/mp4">
     </video>
-    <div class="intro-fallback" aria-hidden="true">
-      <div class="intro-sky"></div>
-      <div class="construction-ground"></div>
-      <div class="crane crane-one"><i></i></div>
-      <div class="crane crane-two"><i></i></div>
-      <div class="tower-build">
-        <div class="tower-core"></div>
-        <div class="tower-floors"></div>
-        <div class="tower-glass"></div>
-        <div class="tower-lights"></div>
-      </div>
-      <div class="intro-glow"></div>
-    </div>
+
     <div class="intro-shade"></div>
+
     <div class="intro-copy">
       <span class="eyebrow">REWA REAL ESTATE DEVELOPMENT</span>
+
       <div class="intro-line"></div>
-      <h1>من الفكرة<br>إلى <em>الأفق.</em></h1>
+
+      <h1>
+        من الفكرة
+        <br>
+        إلى <em>الأفق.</em>
+      </h1>
+
       <p>نصنع وجهات تليق بالمستقبل</p>
-      <button class="enter-button" id="enterSite">اكتشف رِواء <span>↙</span></button>
+
+      <button class="enter-button" id="enterSite">
+        اكتشف رِواء
+      </button>
     </div>
-    <div class="intro-bottom"><span>تصوّر معماري تجريبي</span><span>01 — 01</span></div>
-    <button class="skip-intro" id="skipIntro">تخطّي المقدمة</button>
+
+    <div class="intro-bottom">
+      <span>REWA ARCHITECTURAL EXPERIENCE</span>
+      <span>01 — 01</span>
+    </div>
+
+    <button class="skip-intro" id="skipIntro">
+      تخطّي المقدمة
+    </button>
+
   </div>
 
+
+  <!-- HEADER -->
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="رِواء الرئيسية">
-      <span class="brand-mark">ر</span><span class="brand-name">رِواء<small>REWA DEVELOPMENT</small></span>
+
+    <a class="brand" href="#top">
+      <span class="brand-mark">ر</span>
+
+      <span class="brand-name">
+        رِواء
+        <small>REWA DEVELOPMENT</small>
+      </span>
     </a>
+
     <nav class="main-nav">
       <a href="#top">الرئيسية</a>
       <a href="#projects">مشاريعنا</a>
       <a href="#about">عن رِواء</a>
       <a href="#contact">تواصل معنا</a>
     </nav>
-    <a class="header-cta" href="#contact">ابدأ رحلتك <span>↙</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة"><span></span><span></span></button>
+
+    <a class="header-cta" href="#contact">
+      ابدأ رحلتك
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">
+      <span></span>
+      <span></span>
+    </button>
+
   </header>
 
+
   <main id="top">
+
+    <!-- HERO -->
     <section class="hero">
+
       <div class="hero-image"></div>
       <div class="hero-overlay"></div>
+
       <div class="hero-content reveal">
+
         <span class="eyebrow">وجهات تتجاوز التوقعات</span>
-        <h1>نبني اليوم،<br><em>لنلهم الغد.</em></h1>
-        <p>في رِواء، نرى العقار أكثر من مساحة؛ نراه أسلوب حياة، وفرصة تنمو، ومستقبلًا يبدأ من اختيارك.</p>
+
+        <h1>
+          نبني اليوم،
+          <br>
+          <em>لنلهم الغد.</em>
+        </h1>
+
+        <p>
+          في رِواء، نرى العقار أكثر من مساحة؛
+          نراه أسلوب حياة، وفرصة تنمو،
+          ومستقبلًا يبدأ من اختيارك.
+        </p>
+
         <div class="hero-actions">
-          <a class="button button-light" href="#projects">اكتشف مشاريعنا <span>↙</span></a>
-          <a class="text-link" href="#about">حكاية رِواء <span>←</span></a>
+
+          <a class="button button-light" href="#projects">
+            اكتشف مشاريعنا
+          </a>
+
+          <a class="text-link" href="#about">
+            حكاية رِواء
+          </a>
+
         </div>
+
       </div>
-      <div class="hero-index"><b>01</b><span></span><small>04</small></div>
-      <div class="hero-caption">REDEFINING THE ART OF LIVING</div>
-      <div class="scroll-note"><span></span> مرّر للاستكشاف</div>
+
+      <div class="hero-index">
+        <b>01</b>
+        <span></span>
+        <small>04</small>
+      </div>
+
+      <div class="hero-caption">
+        REDEFINING THE ART OF LIVING
+      </div>
+
+      <div class="scroll-note">
+        <span></span>
+        مرّر للاستكشاف
+      </div>
+
     </section>
 
+
+    <!-- ABOUT -->
     <section class="intro-statement section-pad" id="about">
-      <div class="section-kicker reveal"><span>01 / رؤيتنا</span><i></i><span>THE REWA VISION</span></div>
+
+      <div class="section-kicker reveal">
+        <span>01 / رؤيتنا</span>
+        <i></i>
+        <span>THE REWA VISION</span>
+      </div>
+
       <div class="statement-grid">
-        <h2 class="reveal">المكان الذي<br>يشبه <em>طموحك.</em></h2>
+
+        <h2 class="reveal">
+          المكان الذي
+          <br>
+          يشبه <em>طموحك.</em>
+        </h2>
+
         <div class="statement-copy reveal">
-          <p>نطوّر مساحات تجمع بين جمال التصميم وذكاء التخطيط وجودة التفاصيل. نؤمن أن كل مشروع يحمل وعدًا بحياة أفضل، لذلك نعتني بكل خطوة من الفكرة حتى اكتمال الصورة.</p>
-          <a class="under-link" href="#contact">تعرّف على رِواء <span>↙</span></a>
+
+          <p>
+            نطوّر مساحات تجمع بين جمال التصميم
+            وذكاء التخطيط وجودة التفاصيل.
+            نؤمن أن كل مشروع يحمل وعدًا بحياة أفضل،
+            لذلك نعتني بكل خطوة من الفكرة حتى اكتمال الصورة.
+          </p>
+
+          <a class="under-link" href="#contact">
+            تعرّف على رِواء
+          </a>
+
         </div>
+
       </div>
+
       <div class="stats-row reveal">
-        <div><strong data-count="12">0</strong><span>مشروعًا قيد التطوير</span></div>
-        <div><strong data-count="850">0</strong><span>وحدة سكنية</span></div>
-        <div><strong data-count="6">0</strong><span>وجهات واعدة</span></div>
-        <div class="stats-note">أرقام توضيحية<br>لنموذج العرض</div>
+
+        <div>
+          <strong data-count="12">0</strong>
+          <span>مشروعًا قيد التطوير</span>
+        </div>
+
+        <div>
+          <strong data-count="850">0</strong>
+          <span>وحدة سكنية</span>
+        </div>
+
+        <div>
+          <strong data-count="6">0</strong>
+          <span>وجهات واعدة</span>
+        </div>
+
+        <div class="stats-note">
+          أرقام توضيحية
+          <br>
+          لنموذج العرض
+        </div>
+
       </div>
+
     </section>
 
+
+    <!-- PROJECTS -->
     <section class="projects-section section-pad" id="projects">
-      <div class="section-kicker reveal"><span>02 / مختاراتنا</span><i></i><span>SELECTED DEVELOPMENTS</span></div>
+
+      <div class="section-kicker reveal">
+        <span>02 / مختاراتنا</span>
+        <i></i>
+        <span>SELECTED DEVELOPMENTS</span>
+      </div>
+
       <div class="section-heading reveal">
-        <div><span class="eyebrow">مساحات للحياة</span><h2>مشاريع <em>رِواء.</em></h2></div>
-        <p>اكتشف مجموعة من الوجهات المصممة لتمنح كل يوم معنى جديدًا.</p>
+
+        <div>
+          <span class="eyebrow">مساحات للحياة</span>
+          <h2>مشاريع <em>رِواء.</em></h2>
+        </div>
+
+        <p>
+          اكتشف مجموعة من الوجهات المصممة
+          لتمنح كل يوم معنى جديدًا.
+        </p>
+
       </div>
+
       <div class="project-grid">
+
         <article class="project-card project-feature reveal">
-          <div class="project-visual visual-tower"><span class="project-tag">مشروع مميز</span><span class="visual-label">01 / RESIDENCES</span></div>
-          <div class="project-meta"><div><span>الرياض · المملكة العربية السعودية</span><h3>رِواء ريزيدنس</h3></div><a href="#contact" aria-label="استفسر عن رِواء ريزيدنس">↙</a></div>
-          <p>حياة حضرية راقية بإطلالات مفتوحة وتفاصيل معمارية معاصرة.</p>
+
+          <div class="project-visual visual-tower">
+            <span class="project-tag">مشروع مميز</span>
+            <span class="visual-label">01 / RESIDENCES</span>
+          </div>
+
+          <div class="project-meta">
+
+            <div>
+              <span>الرياض · المملكة العربية السعودية</span>
+              <h3>رِواء ريزيدنس</h3>
+            </div>
+
+            <a href="#contact" aria-label="استفسر عن المشروع">
+              عرض التفاصيل
+            </a>
+
+          </div>
+
+          <p>
+            حياة حضرية راقية بإطلالات مفتوحة
+            وتفاصيل معمارية معاصرة.
+          </p>
+
         </article>
+
+
         <article class="project-card reveal">
-          <div class="project-visual visual-villa"><span class="visual-label">02 / PRIVATE LIVING</span></div>
-          <div class="project-meta"><div><span>الرياض · حي الياسمين</span><h3>فلل أُنس</h3></div><a href="#contact" aria-label="استفسر عن فلل أنس">↙</a></div>
-          <p>خصوصية مدروسة ومساحات رحبة لعائلة تنمو.</p>
+
+          <div class="project-visual visual-villa">
+            <span class="visual-label">02 / PRIVATE LIVING</span>
+          </div>
+
+          <div class="project-meta">
+
+            <div>
+              <span>الرياض · حي الياسمين</span>
+              <h3>فلل أُنس</h3>
+            </div>
+
+            <a href="#contact" aria-label="استفسر عن فلل أنس">
+              عرض التفاصيل
+            </a>
+
+          </div>
+
+          <p>
+            خصوصية مدروسة ومساحات رحبة لعائلة تنمو.
+          </p>
+
         </article>
+
+
         <article class="project-card reveal">
-          <div class="project-visual visual-horizon"><span class="visual-label">03 / URBAN DISTRICT</span></div>
-          <div class="project-meta"><div><span>جدة · الواجهة الجديدة</span><h3>أفق رِواء</h3></div><a href="#contact" aria-label="استفسر عن أفق رِواء">↙</a></div>
-          <p>وجهة متعددة الاستخدامات تلتقي فيها الأعمال والحياة.</p>
+
+          <div class="project-visual visual-horizon">
+            <span class="visual-label">03 / URBAN DISTRICT</span>
+          </div>
+
+          <div class="project-meta">
+
+            <div>
+              <span>جدة · الواجهة الجديدة</span>
+              <h3>أفق رِواء</h3>
+            </div>
+
+            <a href="#contact" aria-label="استفسر عن أفق رِواء">
+              عرض التفاصيل
+            </a>
+
+          </div>
+
+          <p>
+            وجهة متعددة الاستخدامات تلتقي فيها الأعمال والحياة.
+          </p>
+
         </article>
+
       </div>
-      <div class="projects-foot"><span>كل مشروع يبدأ برؤية.</span><a class="under-link" href="#contact">اطلب ملف المشاريع <span>↙</span></a></div>
+
+      <div class="projects-foot">
+        <span>كل مشروع يبدأ برؤية.</span>
+
+        <a class="under-link" href="#contact">
+          اطلب ملف المشاريع
+        </a>
+      </div>
+
     </section>
 
+
+    <!-- EXPERIENCE -->
     <section class="experience-section">
+
       <div class="experience-image"></div>
+
       <div class="experience-content reveal">
+
         <span class="eyebrow">THE REWA STANDARD</span>
-        <h2>التفاصيل تصنع<br><em>الفرق.</em></h2>
-        <p>من اختيار الموقع إلى أدق اللمسات المعمارية، نضع الجودة والإنسان في قلب كل قرار.</p>
-        <a class="button button-outline" href="#contact">لنتحدث عن مشروعك <span>↙</span></a>
+
+        <h2>
+          التفاصيل تصنع
+          <br>
+          <em>الفرق.</em>
+        </h2>
+
+        <p>
+          من اختيار الموقع إلى أدق اللمسات المعمارية،
+          نضع الجودة والإنسان في قلب كل قرار.
+        </p>
+
+        <a class="button button-outline" href="#contact">
+          لنتحدث عن مشروعك
+        </a>
+
       </div>
-      <span class="experience-side">DESIGNED FOR WHAT'S NEXT</span>
+
+      <span class="experience-side">
+        DESIGNED FOR WHAT'S NEXT
+      </span>
+
     </section>
 
+
+    <!-- CONTACT -->
     <section class="contact-section section-pad" id="contact">
-      <div class="section-kicker reveal"><span>03 / تواصل</span><i></i><span>LET'S CONNECT</span></div>
-      <div class="contact-grid">
-        <div class="reveal"><span class="eyebrow">خطوتك القادمة تبدأ هنا</span><h2>لنبنِ شيئًا<br><em>استثنائيًا.</em></h2><p>اترك بياناتك وسيتواصل معك فريق رِواء لمناقشة استفسارك.</p></div>
-        <form class="contact-form reveal" id="contactForm">
-          <label>الاسم الكامل<input type="text" name="name" placeholder="اكتب اسمك" required></label>
-          <label>رقم التواصل<input type="tel" name="phone" placeholder="05xxxxxxxx" required></label>
-          <label>نوع الاستفسار<select name="interest"><option>شراء وحدة سكنية</option><option>استثمار عقاري</option><option>طلب ملف المشاريع</option><option>استفسار عام</option></select></label>
-          <button class="button button-light" type="submit">إرسال الطلب <span>↙</span></button>
-          <small class="form-note">نموذج تجريبي للعرض — لا يرسل البيانات إلى خادم حاليًا.</small>
-        </form>
+
+      <div class="section-kicker reveal">
+        <span>03 / تواصل</span>
+        <i></i>
+        <span>LET'S CONNECT</span>
       </div>
+
+      <div class="contact-grid">
+
+        <div class="reveal">
+
+          <span class="eyebrow">خطوتك القادمة تبدأ هنا</span>
+
+          <h2>
+            لنبنِ شيئًا
+            <br>
+            <em>استثنائيًا.</em>
+          </h2>
+
+          <p>
+            اترك بياناتك وسيتواصل معك فريق رِواء
+            لمناقشة استفسارك.
+          </p>
+
+        </div>
+
+
+        <form class="contact-form reveal" id="contactForm">
+
+          <label>
+            الاسم الكامل
+            <input
+              type="text"
+              name="name"
+              placeholder="اكتب اسمك"
+              required
+            >
+          </label>
+
+          <label>
+            رقم التواصل
+            <input
+              type="tel"
+              name="phone"
+              placeholder="05xxxxxxxx"
+              required
+            >
+          </label>
+
+          <label>
+            نوع الاستفسار
+
+            <select name="interest">
+              <option>شراء وحدة سكنية</option>
+              <option>استثمار عقاري</option>
+              <option>طلب ملف المشاريع</option>
+              <option>استفسار عام</option>
+            </select>
+          </label>
+
+          <button class="button button-light" type="submit">
+            إرسال الطلب
+          </button>
+
+          <small class="form-note">
+            نموذج تجريبي للعرض — لا يرسل البيانات إلى خادم حاليًا.
+          </small>
+
+        </form>
+
+      </div>
+
     </section>
+
   </main>
 
+
+  <!-- FOOTER -->
   <footer class="site-footer">
-    <a class="brand" href="#top"><span class="brand-mark">ر</span><span class="brand-name">رِواء<small>REWA DEVELOPMENT</small></span></a>
+
+    <a class="brand" href="#top">
+      <span class="brand-mark">ر</span>
+
+      <span class="brand-name">
+        رِواء
+        <small>REWA DEVELOPMENT</small>
+      </span>
+    </a>
+
     <span>معمار يصنع المستقبل.</span>
+
     <span>© 2026 رِواء — نموذج عرض تجريبي</span>
+
   </footer>
-  <div class="toast" id="toast">هذا نموذج عرض تجريبي. اربط النموذج بخدمة استقبال الطلبات عند الإطلاق.</div>
+
+
+  <div class="toast" id="toast">
+    هذا نموذج عرض تجريبي. اربط النموذج بخدمة استقبال الطلبات عند الإطلاق.
+  </div>
+
   <script src="app.js"></script>
+
 </body>
 </html>
