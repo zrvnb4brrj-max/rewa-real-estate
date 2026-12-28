@@ -1,73 +1,203 @@
+
+"use strict";
+
+/* =================================
+   REWA — CINEMATIC INTRO
+================================= */
+
 const intro = document.getElementById("intro");
 const introVideo = document.getElementById("introVideo");
 const enterSite = document.getElementById("enterSite");
 const skipIntro = document.getElementById("skipIntro");
-const menuToggle = document.getElementById("menuToggle");
-const nav = document.querySelector(".main-nav");
+
 let introClosed = false;
 
 function closeIntro() {
-  if (introClosed) return;
+  if (!intro || introClosed) return;
+
   introClosed = true;
   intro.classList.add("is-hidden");
   document.body.classList.remove("intro-playing");
-  if (introVideo) introVideo.pause();
+
+  if (introVideo) {
+    introVideo.pause();
+  }
 }
-enterSite.addEventListener("click", closeIntro);
-skipIntro.addEventListener("click", closeIntro);
 
-// If an AI-generated construction video is added, use it. Otherwise the CSS-built tower remains visible.
-introVideo.addEventListener("canplay", () => introVideo.classList.add("ready"));
-introVideo.addEventListener("ended", closeIntro);
-introVideo.addEventListener("error", () => introVideo.classList.remove("ready"));
-const videoSource = introVideo.querySelector("source");
-if (videoSource) {
-  introVideo.load();
-  introVideo.play().catch(() => {});
+if (intro) {
+  document.body.classList.add("intro-playing");
 }
-// The cinematic intro is intentionally shown on every fresh page load.
-// The visitor can enter immediately with either button.
 
-menuToggle.addEventListener("click", () => {
-  nav.classList.toggle("open");
-});
-nav.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => nav.classList.remove("open"));
-});
+enterSite?.addEventListener("click", closeIntro);
+skipIntro?.addEventListener("click", closeIntro);
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
+if (introVideo) {
+  introVideo.muted = true;
+  introVideo.autoplay = true;
+  introVideo.playsInline = true;
+  introVideo.controls = false;
+
+  introVideo.addEventListener("canplay", () => {
+    introVideo.classList.add("ready");
+  });
+
+  introVideo.addEventListener("ended", closeIntro);
+
+  introVideo.addEventListener("error", () => {
+    introVideo.classList.remove("ready");
+  });
+
+  const videoSource = introVideo.querySelector("source");
+
+  if (videoSource) {
+    introVideo.load();
+
+    const playPromise = introVideo.play();
+
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        // تبقى المقدمة ظاهرة حتى يختار الزائر الدخول.
+      });
+    }
+  }
+}
+
+/* =================================
+   MOBILE NAVIGATION
+================================= */
+
+const menuToggle = document.getElementById("menuToggle");
+const nav = document.querySelector(".main-nav");
+
+if (menuToggle && nav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  document.addEventListener("click", event => {
+    if (
+      nav.classList.contains("open") &&
+      !nav.contains(event.target) &&
+      !menuToggle.contains(event.target)
+    ) {
+      nav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+/* =================================
+   REVEAL ANIMATIONS
+================================= */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+
       entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
+      revealObserver.unobserve(entry.target);
+    });
+  }, {
+    threshold: 0.12
   });
-}, { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-const countObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    const el = entry.target;
-    const target = Number(el.dataset.count);
-    const start = performance.now();
-    const duration = 1300;
-    function tick(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      el.textContent = Math.floor(target * (1 - Math.pow(1 - progress, 3))).toLocaleString("en-US");
-      if (progress < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-    countObserver.unobserve(el);
+  revealElements.forEach(element => {
+    revealObserver.observe(element);
   });
-}, { threshold: 0.5 });
-document.querySelectorAll("[data-count]").forEach(el => countObserver.observe(el));
+} else {
+  revealElements.forEach(element => {
+    element.classList.add("visible");
+  });
+}
+
+/* =================================
+   ANIMATED STATISTICS
+================================= */
+
+const countElements = document.querySelectorAll("[data-count]");
+
+function animateCounter(element) {
+  const target = Number(element.dataset.count);
+
+  if (!Number.isFinite(target)) return;
+
+  const duration = 1300;
+  const startTime = performance.now();
+
+  function updateCounter(currentTime) {
+    const progress = Math.min(
+      (currentTime - startTime) / duration,
+      1
+    );
+
+    const easedProgress = 1 - Math.pow(1 - progress, 3);
+    const currentValue = Math.floor(target * easedProgress);
+
+    element.textContent = currentValue.toLocaleString("en-US");
+
+    if (progress < 1) {
+      requestAnimationFrame(updateCounter);
+    } else {
+      element.textContent = target.toLocaleString("en-US");
+    }
+  }
+
+  requestAnimationFrame(updateCounter);
+}
+
+if ("IntersectionObserver" in window) {
+  const countObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+
+      animateCounter(entry.target);
+      countObserver.unobserve(entry.target);
+    });
+  }, {
+    threshold: 0.5
+  });
+
+  countElements.forEach(element => {
+    countObserver.observe(element);
+  });
+} else {
+  countElements.forEach(animateCounter);
+}
+
+/* =================================
+   CONTACT FORM
+================================= */
 
 const form = document.getElementById("contactForm");
 const toast = document.getElementById("toast");
-form.addEventListener("submit", event => {
-  event.preventDefault();
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 4200);
-  form.reset();
-});
+
+let toastTimer;
+
+if (form) {
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (toast) {
+      toast.classList.add("show");
+
+      clearTimeout(toastTimer);
+
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 4200);
+    }
+
+    form.reset();
+  });
+}
