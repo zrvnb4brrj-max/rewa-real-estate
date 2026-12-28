@@ -1045,3 +1045,23 @@ button,input,select{
     transition-duration:.01ms!important;
   }
 }
+/* LOCK PAGE WHILE CINEMATIC INTRO IS OPEN */
+
+html:has(body.intro-playing){
+  overflow:hidden;
+  height:100%;
+  overscroll-behavior:none;
+}
+
+body.intro-playing{
+  overflow:hidden;
+  height:100%;
+  overscroll-behavior:none;
+  touch-action:none;
+}
+
+body.intro-playing .intro{
+  touch-action:none;
+  overscroll-behavior:none;
+  overflow:hidden;
+}
